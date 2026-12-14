@@ -36,7 +36,7 @@ You may want to consult [the tutorial](readme.md).
 
 | Type | Definition |
 | :--------- | :--------- |
-| container_type |  `Container` template parameter |
+| container_type | `Container` template parameter |
 | value_type | `container_type::value_type` |
 
 
