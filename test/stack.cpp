@@ -5,9 +5,12 @@
 
 #include <doctest/doctest.h>
 
+import bounded;
 import concurrent.stack;
 import containers;
 import std_module;
+
+using namespace bounded::literal;
 
 namespace {
 
@@ -170,17 +173,17 @@ TEST_CASE("concurrent_stack: blocking") {
 	auto const result = stack.pop_all();
 	CHECK(now() >= time_to_wake_up);
 	CHECK(containers::size(result) == 1);
-	CHECK(result.front() == value);
+	CHECK(containers::front(result) == value);
 }
 
 TEST_CASE("concurrent_stack: non_blocking_push never blocks") {
-	auto stack = concurrent::blocking_stack<int>(0);
+	auto stack = concurrent::blocking_stack<int>(0_bi);
 	auto const added = stack.non_blocking_push(6);
 	CHECK(!added);
 }
 
 TEST_CASE("concurrent_stack: push unblocks when stop requested") {
-	auto stack = concurrent::blocking_stack<int>(0);
+	auto stack = concurrent::blocking_stack<int>(0_bi);
 	auto source = std::stop_source();
 	auto const time_to_wake_up = now() + duration;
 	auto thread = std::jthread([&]{

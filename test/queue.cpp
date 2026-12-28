@@ -9,6 +9,8 @@ import concurrent.queue;
 import containers;
 import std_module;
 
+using namespace bounded::literal;
+
 namespace {
 
 TEST_CASE("concurrent_queue: int") {
@@ -170,17 +172,17 @@ TEST_CASE("concurrent_queue: blocking") {
 	auto const result = queue.pop_all();
 	CHECK(now() >= time_to_wake_up);
 	CHECK(containers::size(result) == 1);
-	CHECK(result.front() == value);
+	CHECK(containers::front(result) == value);
 }
 
 TEST_CASE("concurrent_queue: non_blocking_push never blocks") {
-	auto queue = concurrent::blocking_queue<int>(0);
+	auto queue = concurrent::blocking_queue<int>(0_bi);
 	auto const added = queue.non_blocking_push(6);
 	CHECK(!added);
 }
 
 TEST_CASE("concurrent_queue: push unblocks when stop requested") {
-	auto queue = concurrent::blocking_queue<int>(0);
+	auto queue = concurrent::blocking_queue<int>(0_bi);
 	auto source = std::stop_source();
 	auto const time_to_wake_up = now() + duration;
 	auto thread = std::jthread([&]{

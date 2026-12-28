@@ -13,6 +13,7 @@ export module concurrent.stack;
 
 import concurrent.queue_stack_impl;
 
+export import bounded;
 import containers;
 import tv;
 import std_module;
@@ -68,7 +69,7 @@ private:
 };
 
 export template<typename T, typename Mutex = std::mutex>
-using unbounded_stack = basic_unbounded_stack<std::vector<T>, Mutex>;
+using unbounded_stack = basic_unbounded_stack<containers::vector<T>, Mutex>;
 
 
 
@@ -145,6 +146,6 @@ private:
 };
 
 export template<typename T, typename Mutex = std::mutex>
-using blocking_stack = basic_blocking_stack<std::vector<T>, Mutex>;
+using blocking_stack = basic_blocking_stack<containers::vector<T>, Mutex>;
 
 } // namespace concurrent
