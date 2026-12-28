@@ -106,11 +106,15 @@ Equivalent to `emplace(value)`
 
 ## pop_all
 
+All overloads of `pop_all` accept a `storage` argument. After the call, the queue uses the storage provided by `storage`. The behavior is undefined if `storage` is not empty.
+
+All overloads of `pop_all` return all messages in the queue.
+
 ### `container_type pop_all(container_type storage = container_type{})`
 
 #### Definition
 
-Blocks until there is data in the queue. Returns all messages in the queue. After this call, the queue's internal container is equal to the original value of `storage`. This overload will never return an empty container.
+Blocks until there is data in the queue. This overload will never return an empty container.
 
 #### Requirements
 
@@ -120,7 +124,7 @@ Blocks until there is data in the queue. Returns all messages in the queue. Afte
 
 #### Definition
 
-Blocks until there is data in the queue or a stop request is made. Returns all messages in the queue. After this call, the queue's internal container is equal to the original value of `storage`.
+Blocks until there is data in the queue or a stop request is made.
 
 #### Requirements
 
@@ -130,7 +134,7 @@ Blocks until there is data in the queue or a stop request is made. Returns all m
 
 #### Definition
 
-Blocks until there is data in the queue or `timeout` is reached. Returns all messages in the queue. After this call, the queue's internal container is equal to the original value of `storage`.
+Blocks until there is data in the queue or `timeout` is reached.
 
 This function may block beyond `timeout` due to scheduling or resource contention delays.
 
@@ -142,7 +146,7 @@ This function may block beyond `timeout` due to scheduling or resource contentio
 
 #### Definition
 
-Blocks until there is data in the queue, a stop request is made, or `timeout` is reached. Returns all messages in the queue. After this call, the queue's internal container is equal to the original value of `storage`.
+Blocks until there is data in the queue, a stop request is made, or `timeout` is reached.
 
 This function may block beyond `timeout` due to scheduling or resource contention delays.
 
@@ -154,7 +158,7 @@ This function may block beyond `timeout` due to scheduling or resource contentio
 
 #### Definition
 
-Blocks until there is data in the queue or `timeout` time has passed. Returns all messages in the queue. After this call, the queue's internal container is equal to the original value of `storage`.
+Blocks until there is data in the queue or `timeout` time has passed.
 
 A steady clock is used to measure the duration. This function may block for longer than `timeout` due to scheduling or resource contention delays. 
 
@@ -166,7 +170,7 @@ A steady clock is used to measure the duration. This function may block for long
 
 #### Definition
 
-Blocks until there is data in the queue, a stop request is made, or `timeout` time has passed. Returns all messages in the queue. After this call, the queue's internal container is equal to the original value of `storage`.
+Blocks until there is data in the queue, a stop request is made, or `timeout` time has passed.
 
 A steady clock is used to measure the duration. This function may block for longer than `timeout` due to scheduling or resource contention delays. 
 
@@ -181,11 +185,11 @@ A steady clock is used to measure the duration. This function may block for long
 
 #### Definition
 
-Returns all messages in the queue. After this call, the queue's internal container is equal to the original value of `storage`. This overload will return an empty container if the queue is empty when `try_pop_all` is called.
+Returns all messages in the queue. After this call, the queue uses the storage provided by `storage`. This overload will return an empty container if the queue is empty when `try_pop_all` is called.
 
 #### Requirements
 
-`container_type` must model the [Swappable](http://en.cppreference.com/w/cpp/concept/Swappable) and [MoveConstructible](http://en.cppreference.com/w/cpp/concept/MoveConstructible) concepts. The behavior is undefined if `using std::swap; swap(container, storage);` calls any member functions on this queue object.
+`container_type` must model the [Swappable](http://en.cppreference.com/w/cpp/concept/Swappable) and [MoveConstructible](http://en.cppreference.com/w/cpp/concept/MoveConstructible) concepts. The behavior is undefined if `using std::swap; swap(container, storage);` calls any member functions on this queue object. The behavior is undefined if `storage` is not empty.
 
 
 ## pop_one
@@ -296,7 +300,7 @@ Calls `container.clear()`.
 
 #### Requirements
 
-The behavior is undefined is `container.clear()` calls any member functions on this queue.
+The behavior is undefined if `container.clear()` calls any member functions on this queue.
 
 
 ## reserve
@@ -309,7 +313,7 @@ Calls `container.reserve(size)`
 
 #### Requirements
 
-The behavior is undefined is `container.reserve(size)` calls any member functions on this queue.
+The behavior is undefined if `container.reserve(size)` calls any member functions on this queue.
 
 
 ## size
@@ -322,7 +326,7 @@ Returns `container.size()`
 
 #### Requirements
 
-The behavior is undefined is `container.size()` calls any member functions on this queue.
+The behavior is undefined if `container.size()` calls any member functions on this queue.
 
 
 ## max_size

@@ -5,6 +5,7 @@
 
 module;
 
+#include <bounded/assert.hpp>
 #include <operators/forward.hpp>
 
 export module concurrent.queue_stack_impl;
@@ -109,8 +110,7 @@ struct queue_stack_impl {
 	// than solutions which rely on returning for each element.
 	//
 	// All pop_all overloads accept a parameter of the same type as the
-	// container. This argument is used to reuse capacity. This is especially
-	// helpful for the common case where the container is a std::vector.
+	// container. This argument is used to reuse capacity and must be empty.
 
 	// This overload never returns an empty container. If empty, this will block
 	auto pop_all(this auto & self, Container storage = Container{}) -> Container {
@@ -391,6 +391,7 @@ private:
 
 	// lock must be in the locked state
 	auto generic_pop_all(this auto & self, lock_type lock, Container storage) -> Container {
+		BOUNDED_ASSERT(containers::is_empty(storage));
 		using std::swap;
 		swap(self.m_container, storage);
 		self.handle_remove_all(containers::size(storage));
