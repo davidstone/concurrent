@@ -9,8 +9,8 @@ You may want to consult [the tutorial](readme.md).
 	template<typename Container>
 	struct basic_unbounded_queue;
 	
-	template<typename T, typename Allocator = std::allocator<T>>
-	using unbounded_queue = basic_unbounded_queue<std::vector<T, Allocator>>;
+	template<typename T, typename Mutex = std::mutex>
+	using unbounded_queue = basic_unbounded_queue<std::vector<T, Mutex>>;
 
 `basic_unbounded_queue` is the simplest queue: it does not have the concept of being full. It allows the user to continue to add elements until the underlying container is unable to allocate any more space.
 
@@ -19,8 +19,8 @@ You may want to consult [the tutorial](readme.md).
 	template<typename Container>
 	struct basic_blocking_queue;
 	
-	template<typename T, typename Allocator = std::allocator<T>>
-	using blocking_queue = basic_blocking_queue<std::vector<T, Allocator>>;
+	template<typename T, typename Mutex = std::mutex>
+	using blocking_queue = basic_blocking_queue<std::vector<T, Mutex>>;
 
 `basic_blocking_queue` accepts a size parameter in its constructor. If the queue already has at least `max_size` elements when the user attempts to add data (by calling `append`, `emplace`, or `push`), that call will block until the queue is reduced in size to have fewer than `max_size` elements.
 
