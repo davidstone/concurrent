@@ -68,7 +68,7 @@ private:
 };
 
 export template<typename T, typename Mutex = std::mutex>
-using unbounded_stack = basic_unbounded_stack<std::vector<T>, std::mutex>;
+using unbounded_stack = basic_unbounded_stack<std::vector<T>, Mutex>;
 
 
 

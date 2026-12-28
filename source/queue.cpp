@@ -70,7 +70,7 @@ private:
 };
 
 export template<typename T, typename Mutex = std::mutex>
-using unbounded_queue = basic_unbounded_queue<std::vector<T>, std::mutex>;
+using unbounded_queue = basic_unbounded_queue<std::vector<T>, Mutex>;
 
 
 
