@@ -54,7 +54,7 @@ The behavior of any function which accepts a `time_point` or `duration` paramete
 | Function | Definition |
 | :--------- | :--------- |
 | constructor | `basic_unbounded_queue` is default constructible. This constructs an empty queue. `basic_blocking_queue` is constructible from `container_type::size_type`. This constructs an empty queue and sets the `max_size` to that value. |
-| move constructor | Moves the contents of the queue and the `max_size` (if present) from the old queue to the new queue. Not thread safe, as the assumption is that the source of the move is a temporary. Only defined if `container_type` is [MoveConstructible](http://en.cppreference.com/w/cpp/concept/MoveConstructible) |
+| move constructor | Deleted |
 | copy constructor | Deleted |
 | move assignment | Deleted |
 | copy assignment | Deleted |
