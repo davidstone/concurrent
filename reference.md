@@ -344,4 +344,4 @@ Returns the maximum size of the queue.
 
 # Supported Compilers
 
-This library requires compiling with clang 22 or newer.
+This library requires compiling with clang 23 or newer.
