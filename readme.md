@@ -38,7 +38,7 @@ struct consumer_t {
 	explicit consumer_t(concurrent::unbounded_queue<int> & queue):
 		thread([&](std::stop_token token) {
 			while (!token.stop_requested()) {
-				for (int const value : queue.pop_all()) {
+				for (int const value : queue.pop_all(token)) {
 					std::cout << value << ' ';
 				}
 				std::cout << '\n';
