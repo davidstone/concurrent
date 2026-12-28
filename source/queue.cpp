@@ -138,7 +138,7 @@ private:
 	}
 	auto handle_remove_one(containers::range_size_t<Container> const previous_size) -> void {
 		if (previous_size >= max_size()) {
-			m_notify_removal.notify_one();
+			m_notify_removal.notify_all();
 		}
 	}
 
